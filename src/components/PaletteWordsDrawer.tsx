@@ -12,6 +12,7 @@ export default function PaletteWordsDrawer() {
           return (
             <h2
               key={i}
+              className="overlay-text"
               style={
                 {
                   "--i": i,

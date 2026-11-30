@@ -18,7 +18,11 @@ export default function NavMenu() {
   return (
     <header id="navMenu">
       <div id="nav">
-        {loggedInUser ? <h1>{loggedInUser}</h1> : <LoginButton />}
+        {loggedInUser ? (
+          <h1 className="overlay-text">{loggedInUser}</h1>
+        ) : (
+          <LoginButton />
+        )}
         <RegisterButton />
         <LogoutButton />
         {currentPalette && (

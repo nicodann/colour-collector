@@ -20,6 +20,15 @@
   /* ...any other variables whose dark value doesn't suit a gradient */
 }
 
+.overlay-text {
+  /* color: white; */
+  /* mix-blend-mode: difference; */
+  background: rgb(255 255 255 / 0.6);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  padding: 6px 10px;
+}
+
 button {
   padding: 2px 8px;
   width: 100%;
@@ -77,9 +86,6 @@ button:hover {
     rgb(255 255 255 / 1),
     rgb(255 255 255 / 0)
   );
-  h1 {
-    color: black;
-  }
 
   #nav {
     display: flex;
