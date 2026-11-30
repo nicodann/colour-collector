@@ -27,7 +27,6 @@ export default function useSavePalette() {
       setUserPalettes((prev) => [savedPalette, ...prev]);
       setSaveStatus("saved");
       setCurrentPalette(savedPalette);
-      console.log("Saved Palette:", savedPalette);
     } catch (error) {
       setSaveStatus("error");
       console.error("Palette save failed: ", error);
