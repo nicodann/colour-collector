@@ -66,7 +66,7 @@ button:hover {
 
 #navMenu {
   width: 100%;
-  padding: 8px 0px;
+  padding: 8px 0px 40px 0px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -314,7 +314,7 @@ form#paletteForm {
   opacity: 0;
   visibility: hidden;
   width: min(100%, 600px);
-  color: white;
+  color: inherit;
 }
 
 [data-ui="empty"][data-palette="visible"]
@@ -451,6 +451,7 @@ p.saved {
   #navMenu {
     align-items: flex-end;
     padding-right: 20px;
+    padding-bottom: 40px;
   }
   form {
     padding: 8px 20px;
