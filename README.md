@@ -1,10 +1,10 @@
-# Sound Palette
+# Colour Collector
 
-Describe a scene or a feeling, and Sound Palette turns it into five words that capture its rhythm, tempo and energy, each paired with a colour. The colours fill the screen as a backdrop, and if you create an account you can save palettes and come back to them.
+Describe a scene or a feeling, and Colour Collector turns it into five words that capture its rhythm, tempo and energy, each paired with a colour. The colours fill the screen as a backdrop, and if you create an account you can save palettes and come back to them.
 
 > **This is a demo.** It's a personal learning project, not a production service. AI generation is rate-limited and capped per day, the database may be reset at any time, and there's no password reset. Please don't reuse a password you use anywhere else.
 
-This repo is the **frontend** (React + TypeScript + Vite). The backend is a Go API in a separate repo: [sound-palette-api](https://github.com/nicodann/sound-palette-api).
+This repo is the **frontend** (React + TypeScript + Vite). The backend is a Go API in a separate repo: [colour-collector-api](https://github.com/nicodann/colour-collector-api).
 
 ## Using it
 
@@ -22,11 +22,11 @@ To keep the demo affordable, palette generation is limited per visitor (a few a 
 
 ## Running it locally
 
-You'll need [Node.js](https://nodejs.org/) and the [API](https://github.com/nicodann/sound-palette-api) running locally (see its README).
+You'll need [Node.js](https://nodejs.org/) and the [API](https://github.com/nicodann/colour-collector-api) running locally (see its README).
 
 ```sh
-git clone https://github.com/nicodann/sound-palette.git
-cd sound-palette
+git clone https://github.com/nicodann/colour-collector.git
+cd colour-collector
 npm install
 ```
 
