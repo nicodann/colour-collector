@@ -1,8 +1,13 @@
 import { useAppContext } from "../context/useAppContext";
 
 export default function ResetButton() {
-  const { setCurrentPalette, setPendingSave, setSaveStatus, setUiState } =
-    useAppContext();
+  const {
+    setCurrentPalette,
+    setPendingSave,
+    setSaveStatus,
+    setUiState,
+    setOpenDrawer,
+  } = useAppContext();
 
   return (
     <button
@@ -12,6 +17,7 @@ export default function ResetButton() {
         setPendingSave(false);
         setSaveStatus("idle");
         setUiState("empty");
+        setOpenDrawer(null);
       }}
     >
       Reset Palette
