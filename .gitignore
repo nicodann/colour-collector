@@ -27,3 +27,4 @@ dist-ssr
 
 # Misc
 src/scratch.ts
+*.code-workspace

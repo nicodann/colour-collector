@@ -58,7 +58,8 @@ export default function NavMenu() {
                 )
               }
             >
-              {openDrawer?.name === "words" ? "words -->" : "<-- words"}
+              toggle words
+              {/* {openDrawer?.name === "words" ? "words -->" : "<-- words"} */}
               {/* ▴ */}
             </button>
           </>
@@ -81,9 +82,7 @@ export default function NavMenu() {
               )
             }
           >
-            {openDrawer?.name == "palettes"
-              ? "<-- my palettes"
-              : "my palettes -->"}
+            toggle palettes
             {/* <span className="drawerArrow">▴</span>▴ */}
           </button>
         )}
