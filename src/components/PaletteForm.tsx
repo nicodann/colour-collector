@@ -15,7 +15,8 @@ export default function PaletteForm() {
 
   const [error, setError] = useState<string>();
 
-  const { setCurrentPalette, setSaveStatus, setOpenDrawer } = useAppContext();
+  const { setCurrentPalette, setSaveStatus, setWordsDrawerOpen } =
+    useAppContext();
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -33,7 +34,7 @@ export default function PaletteForm() {
         palette: response,
       };
       setCurrentPalette(newPalette);
-      setOpenDrawer({ name: "words", auto: true });
+      setWordsDrawerOpen({ auto: true });
       setFormValues({ prompt: "" });
     } catch (error) {
       if (error instanceof ApiError && error.status === 429) {

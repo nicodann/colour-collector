@@ -1,7 +1,7 @@
 import { useAppContext } from "../context/useAppContext";
 
 export default function PaletteWordsDrawer() {
-  const { currentPalette, setOpenDrawer } = useAppContext();
+  const { currentPalette, setWordsDrawerOpen } = useAppContext();
 
   if (!currentPalette) return null;
 
@@ -23,8 +23,8 @@ export default function PaletteWordsDrawer() {
                 i === all.length - 1
                   ? (e) => {
                       if (e.target !== e.currentTarget) return;
-                      setOpenDrawer((prev) =>
-                        prev?.name === "words" && prev.auto ? null : prev,
+                      setWordsDrawerOpen((prev) =>
+                        prev && prev.auto ? null : prev,
                       );
                     }
                   : undefined

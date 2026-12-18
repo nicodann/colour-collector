@@ -4,16 +4,12 @@ import LogoutButton from "./LogoutButton";
 import RegisterButton from "./RegisterButton";
 import ResetButton from "./ResetButton";
 import SavePaletteButton from "./SavePaletteButton";
+import TogglePalettesButton from "./TogglePalettesButton";
+import ToggleWordsButton from "./ToggleWordsButton";
 
 export default function NavMenu() {
-  const {
-    loggedInUser,
-    currentPalette,
-    saveStatus,
-    setSaveStatus,
-    openDrawer,
-    setOpenDrawer,
-  } = useAppContext();
+  const { loggedInUser, currentPalette, saveStatus, setSaveStatus } =
+    useAppContext();
 
   return (
     <header id="navMenu">
@@ -42,50 +38,10 @@ export default function NavMenu() {
             >
               {saveStatus}
             </p>
-            <button
-              aria-expanded={openDrawer?.name === "words"}
-              aria-controls="paletteWords"
-              aria-label={
-                openDrawer?.name === "words"
-                  ? "Hide palette words"
-                  : "Show palette words"
-              }
-              onClick={() =>
-                setOpenDrawer((prev) =>
-                  prev?.name === "words"
-                    ? null
-                    : { name: "words", auto: false },
-                )
-              }
-            >
-              toggle words
-              {/* {openDrawer?.name === "words" ? "words -->" : "<-- words"} */}
-              {/* ▴ */}
-            </button>
+            <ToggleWordsButton />
           </>
         )}
-        {loggedInUser && (
-          <button
-            // className="expand"
-            aria-expanded={openDrawer?.name === "palettes"}
-            aria-controls="paletteObjects"
-            aria-label={
-              openDrawer?.name === "palettes"
-                ? "Hide palette objects"
-                : "Show palette objects"
-            }
-            onClick={() =>
-              setOpenDrawer((prev) =>
-                prev?.name === "palettes"
-                  ? null
-                  : { name: "palettes", auto: false },
-              )
-            }
-          >
-            toggle palettes
-            {/* <span className="drawerArrow">▴</span>▴ */}
-          </button>
-        )}
+        {loggedInUser && <TogglePalettesButton />}
       </div>
     </header>
   );

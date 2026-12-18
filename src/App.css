@@ -21,7 +21,7 @@
 }
 
 .overlay-text {
-  /* color: white; */
+  color: black;
   /* mix-blend-mode: difference; */
   background: rgb(255 255 255 / 0.6);
   border-radius: 999px;
@@ -480,6 +480,7 @@ p.saved {
     justify-items: center;
     align-content: start;
     padding: 16px;
+    max-width: 80%;
   }
 }
 

@@ -10,8 +10,8 @@ export default function PaletteGallery() {
     setUserPalettes,
     userPalettes,
     pendingDelete,
-    openDrawer,
-    setOpenDrawer,
+    paletteDrawerOpen,
+    setPaletteDrawerOpen,
   } = useAppContext();
 
   useEffect(() => {
@@ -33,7 +33,7 @@ export default function PaletteGallery() {
   return (
     <div
       id="paletteGallery"
-      data-palettes-expanded={openDrawer?.name === "palettes"}
+      data-palettes-expanded={paletteDrawerOpen !== null}
     >
       <div className="galleryDrawer">
         {userPalettes?.map((palette, i, all) => (
@@ -45,12 +45,13 @@ export default function PaletteGallery() {
                 "--n": userPalettes.length,
               } as React.CSSProperties
             }
+            //AUTO CLOSE
             onAnimationEnd={
               i === all.length - 1
                 ? (e) => {
                     if (e.target !== e.currentTarget) return;
-                    setOpenDrawer((prev) =>
-                      prev?.name === "palettes" && prev.auto ? null : prev,
+                    setPaletteDrawerOpen((prev) =>
+                      prev && prev.auto ? null : prev,
                     );
                   }
                 : undefined

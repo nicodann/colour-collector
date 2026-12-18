@@ -12,7 +12,8 @@ import PaletteGallery from "./components/PaletteGallery";
 import PaletteWordsDrawer from "./components/PaletteWordsDrawer";
 
 function App() {
-  const { uiState, currentPalette, openDrawer } = useAppContext();
+  const { uiState, currentPalette, wordsDrawerOpen, paletteDrawerOpen } =
+    useAppContext();
 
   return (
     <div
@@ -31,8 +32,8 @@ function App() {
       <NavMenu />
 
       <main
-        data-words-expanded={openDrawer?.name === "words"}
-        data-palettes-expanded={openDrawer?.name === "palettes"}
+        data-words-expanded={wordsDrawerOpen !== null}
+        data-palettes-expanded={paletteDrawerOpen !== null}
       >
         <PaletteWordsDrawer />
         <PaletteGallery />

@@ -7,7 +7,7 @@ import { ApiError } from "../api/client";
 import useSavePalette from "../hooks/useSavePalette";
 
 export default function LoginForm() {
-  const { setLoggedInUser, setUiState, pendingSave, setOpenDrawer } =
+  const { setLoggedInUser, setUiState, pendingSave, setPaletteDrawerOpen } =
     useAppContext();
 
   const [formValues, setFormValues] = useState<LoginValues>({
@@ -47,7 +47,7 @@ export default function LoginForm() {
       const user = await login({ email, password: formValues.password });
 
       setLoggedInUser(user.email);
-      setOpenDrawer({ name: "palettes", auto: true });
+      setPaletteDrawerOpen({ auto: true });
 
       if (pendingSave) await saveCurrentPalette();
 

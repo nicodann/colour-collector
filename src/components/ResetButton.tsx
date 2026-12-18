@@ -6,8 +6,14 @@ export default function ResetButton() {
     setPendingSave,
     setSaveStatus,
     setUiState,
-    setOpenDrawer,
+    setWordsDrawerOpen,
+    setPaletteDrawerOpen,
   } = useAppContext();
+
+  const closeDrawers = () => {
+    setWordsDrawerOpen(null);
+    setPaletteDrawerOpen(null);
+  };
 
   return (
     <button
@@ -17,7 +23,7 @@ export default function ResetButton() {
         setPendingSave(false);
         setSaveStatus("idle");
         setUiState("empty");
-        setOpenDrawer(null);
+        closeDrawers();
       }}
     >
       Reset Palette
