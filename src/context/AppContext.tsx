@@ -7,6 +7,8 @@ export type SaveStatus = "idle" | "saving" | "saved" | "error";
 
 export type OpenDrawer = { name: "words" | "palettes"; auto: boolean } | null;
 
+export type DrawerState = { auto: boolean } | null;
+
 type AppContextValue = {
   uiState: UiState;
   setUiState: Dispatch<SetStateAction<UiState>>;
@@ -26,6 +28,11 @@ type AppContextValue = {
   setPendingDelete: Dispatch<SetStateAction<string | undefined>>;
   openDrawer?: OpenDrawer;
   setOpenDrawer: Dispatch<SetStateAction<OpenDrawer>>;
+  wordsDrawerOpen: DrawerState;
+  setWordsDrawerOpen: Dispatch<SetStateAction<DrawerState>>;
+  paletteDrawerOpen: DrawerState;
+  setPaletteDrawerOpen: Dispatch<SetStateAction<DrawerState>>;
+  isLargeScreen: boolean;
 };
 
 export const AppContext = createContext<AppContextValue | null>(null);

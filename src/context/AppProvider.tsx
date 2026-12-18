@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import {
   AppContext,
+  type DrawerState,
   type OpenDrawer,
   type SaveStatus,
   type UiState,
@@ -8,6 +9,7 @@ import {
 import type { CurrentPalette, DeleteStatus, SavedPalette } from "../types";
 import { getCurrentUser } from "../api/auth";
 import { ApiError } from "../api/client";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [loggedInUser, setLoggedInUser] = useState<string>();
@@ -21,6 +23,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [deleteStatus, setDeleteStatus] = useState<DeleteStatus>("idle");
   const [pendingDelete, setPendingDelete] = useState<string>();
   const [openDrawer, setOpenDrawer] = useState<OpenDrawer>(null);
+  const [wordsDrawerOpen, setWordsDrawerOpen] = useState<DrawerState>(null);
+  const [paletteDrawerOpen, setPaletteDrawerOpen] = useState<DrawerState>(null);
+  const isLargeScreen = useMediaQuery("(min-width: 900px)");
 
   useEffect(() => {
     getCurrentUser()
@@ -52,6 +57,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setPendingDelete,
         openDrawer,
         setOpenDrawer,
+        wordsDrawerOpen,
+        setWordsDrawerOpen,
+        paletteDrawerOpen,
+        setPaletteDrawerOpen,
+        isLargeScreen,
       }}
     >
       {children}
